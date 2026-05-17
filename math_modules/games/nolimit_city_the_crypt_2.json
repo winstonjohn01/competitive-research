@@ -1,0 +1,225 @@
+{
+  "game_id": "nolimit_city_the_crypt_2",
+  "name": "The Crypt 2",
+  "provider": "Nolimit City",
+  "release_date": {
+    "value": "2026-03-03",
+    "confidence": "official",
+    "sources": [
+      "https://nolimitcity.com/games/the-crypt-2"
+    ]
+  },
+  "rtp": {
+    "default": 96.1,
+    "unit": "percent",
+    "variants": [
+      96.1,
+      94.08,
+      92.01
+    ],
+    "confidence": "official_plus_industry_db",
+    "notes": "Nolimit official page lists 96.10% RTP; third-party databases report lower configurable variants 94.08% and 92.01%."
+  },
+  "volatility": {
+    "label": "extreme",
+    "scale": "10/10 provider-style",
+    "confidence": "official_plus_industry_db",
+    "notes": "Official page shows volatility field and industry databases describe Extreme/High. Treat as highest-risk bucket."
+  },
+  "hit_frequency": {
+    "value": 20.26,
+    "unit": "percent",
+    "confidence": "official",
+    "sources": [
+      "https://nolimitcity.com/games/the-crypt-2"
+    ]
+  },
+  "feature_frequency": {
+    "value": "1 in 265",
+    "confidence": "official",
+    "sources": [
+      "https://nolimitcity.com/games/the-crypt-2"
+    ]
+  },
+  "max_win_x": {
+    "value": 31248,
+    "confidence": "official",
+    "sources": [
+      "https://nolimitcity.com/games/the-crypt-2"
+    ]
+  },
+  "max_win_probability": {
+    "value": "1 in 22.8m",
+    "confidence": "official",
+    "sources": [
+      "https://nolimitcity.com/games/the-crypt-2"
+    ]
+  },
+  "math_modules": [
+    {
+      "module_id": "six_reel_expanding_locked_rows",
+      "module_type": "reel_topology",
+      "description": "6 reel layout starts at 4 visible rows per reel, with locked top rows that can be opened to expand active height up to 9 rows and up to 531,441 ways.",
+      "math_relevance": "Variable topology makes ways count state-dependent. Opening rows multiplies combination count and increases both hit probability and high-tail opportunity during a round.",
+      "state_variables": ["active_rows_by_reel", "locked_cells", "ways_count"],
+      "parameters_to_estimate": ["unlock_probability_by_event", "ways_count_distribution"],
+      "known_values": {
+        "reels": 6,
+        "initial_rows": [4, 4, 4, 4, 4, 4],
+        "max_rows": 9,
+        "max_ways": 531441
+      },
+      "unknown_values": ["exact locked-cell map", "unlock transition probabilities"],
+      "source_confidence": "official",
+      "evidence": "Nolimit official page lists 4-4-4-4-4-4 reels/rows; official/industry text describes expansion up to 531,441 ways."
+    },
+    {
+      "module_id": "cascade_win_resolution",
+      "module_type": "cascade_engine",
+      "description": "Winning symbols are removed/exploded and replacement symbols drop, allowing chained wins in one paid spin.",
+      "math_relevance": "Transforms spin EV into a stochastic sequence EV. Cascade length is coupled to unlocks, xWays expansions, xNudge multipliers and Eye collection.",
+      "state_variables": ["cascade_index", "grid_state", "round_win"],
+      "parameters_to_estimate": ["cascade_length_distribution", "conditional_win_probability"],
+      "known_values": {},
+      "unknown_values": ["symbol weights", "drop model"],
+      "source_confidence": "official_plus_industry_db",
+      "evidence": "Official summary and multiple demo reviews describe cascading reels."
+    },
+    {
+      "module_id": "xways_reel_expansion",
+      "module_type": "symbol_distribution",
+      "description": "xWays mystery symbols reveal 2-3 matching symbols and expand reels, increasing ways available in current resolution.",
+      "math_relevance": "Acts as a random local topology multiplier. It changes both ways count and symbol composition, affecting hit rate and expected cascade continuation.",
+      "state_variables": ["xways_positions", "revealed_symbol", "revealed_stack_size"],
+      "parameters_to_estimate": ["xways_spawn_rate", "revealed_symbol_distribution", "stack_size_distribution"],
+      "known_values": {
+        "stack_size": "2-3 symbols"
+      },
+      "unknown_values": ["spawn weights", "symbol reveal weights"],
+      "source_confidence": "official_plus_industry_db",
+      "evidence": "Nolimit xMechanics description and The Crypt 2 reviews."
+    },
+    {
+      "module_id": "xnudge_wild_multiplier",
+      "module_type": "multiplier_engine",
+      "description": "xNudge wilds nudge to the bottom of a reel, expand/cover positions, and add multiplier increments for each nudge step; multiple xNudge multipliers add.",
+      "math_relevance": "Converts wild landing position into multiplier value. Strongly increases variance because line/ways wins involving wild reels receive additive multiplier boosts.",
+      "state_variables": ["wild_reel", "wild_start_row", "nudge_steps", "wild_multiplier_sum"],
+      "parameters_to_estimate": ["wild_spawn_rate", "wild_position_distribution", "win_overlap_probability"],
+      "known_values": {
+        "aggregation": "additive multipliers"
+      },
+      "unknown_values": ["xNudge spawn weights", "exact max per reel in The Crypt 2"],
+      "source_confidence": "official_plus_industry_db",
+      "evidence": "Nolimit xNudge mechanic description; The Crypt 2 review pages list xNudge."
+    },
+    {
+      "module_id": "forsaken_fingers_unlock",
+      "module_type": "feature_state",
+      "description": "Forsaken Fingers unlock positions in the locked upper rows and can convert into wilds.",
+      "math_relevance": "Creates within-round state progression. Unlocks increase future ways count, so early triggers have higher EV than late triggers.",
+      "state_variables": ["locked_cells", "unlocked_cells", "finger_positions"],
+      "parameters_to_estimate": ["finger_spawn_rate", "unlock_area_rule", "wild_conversion_probability"],
+      "known_values": {},
+      "unknown_values": ["exact unlock geometry", "trigger distribution"],
+      "source_confidence": "official_plus_industry_db",
+      "evidence": "Nolimit official/industry descriptions mention Forsaken Fingers unlocking top rows."
+    },
+    {
+      "module_id": "eye_collector_multiplier",
+      "module_type": "feature_state",
+      "description": "Eye collection increases multipliers tied to Dead Legend symbols/features.",
+      "math_relevance": "Adds an accumulating state variable. Collection count changes future payout multiplier and introduces path dependency across cascades/free spins.",
+      "state_variables": ["eye_count", "legend_multiplier_state"],
+      "parameters_to_estimate": ["eye_spawn_rate", "collection_increment_rule", "multiplier_mapping"],
+      "known_values": {},
+      "unknown_values": ["exact mapping table"],
+      "source_confidence": "industry_db",
+      "evidence": "Multiple The Crypt 2 demo review pages describe Eye Collection. Needs official paytable capture."
+    },
+    {
+      "module_id": "scatter_resurrection_spins",
+      "module_type": "feature_trigger",
+      "description": "Scatter-triggered free spins / resurrection spins bonus mode.",
+      "math_relevance": "Main high-EV mode. Trigger frequency and bonus EV dominate high-tail RTP share.",
+      "state_variables": ["scatter_count", "free_spins_remaining", "bonus_state"],
+      "parameters_to_estimate": ["scatter_distribution", "bonus_ev_distribution"],
+      "known_values": {
+        "free_spins_frequency": "1 in 265"
+      },
+      "unknown_values": ["scatter trigger thresholds", "retrigger table"],
+      "source_confidence": "official",
+      "evidence": "Nolimit official page lists Free Spins 1 in 265."
+    },
+    {
+      "module_id": "xbet_and_bonus_buy_modes",
+      "module_type": "bonus_buy",
+      "description": "Feature buy-in and bonus modes are available; xBet-like enhanced chance modes may alter spin cost and trigger probability.",
+      "math_relevance": "Separates base-game RTP from direct feature EV. Bonus buy needs a distinct simulator branch with forced initial feature state.",
+      "state_variables": ["mode", "cost_multiplier", "initial_bonus_state"],
+      "parameters_to_estimate": ["mode_costs", "mode_specific_rtp", "mode_specific_ev_distribution"],
+      "known_values": {
+        "feature_buy_in": true,
+        "bonus_mode": true
+      },
+      "unknown_values": ["exact buy prices per mode", "mode RTPs"],
+      "source_confidence": "official",
+      "evidence": "Nolimit official page lists Feature buy-in Yes and Bonus mode Yes."
+    },
+    {
+      "module_id": "max_win_truncation_31248x",
+      "module_type": "cap_and_truncation",
+      "description": "Round ends / pays no more than 31,248x base bet.",
+      "math_relevance": "Truncates extreme multiplier and ways combinations. Must be implemented before estimating RTP and tail variance.",
+      "state_variables": ["round_win_x", "cap_reached"],
+      "parameters_to_estimate": ["cap_hit_probability"],
+      "known_values": {
+        "max_win_x": 31248,
+        "max_win_probability": "1 in 22.8m"
+      },
+      "unknown_values": [],
+      "source_confidence": "official",
+      "evidence": "Nolimit official page."
+    }
+  ],
+  "module_interactions": [
+    {
+      "modules": ["six_reel_expanding_locked_rows", "xways_reel_expansion"],
+      "effect": "Both modules increase active ways. When they co-occur, win count grows multiplicatively rather than additively."
+    },
+    {
+      "modules": ["cascade_win_resolution", "forsaken_fingers_unlock"],
+      "effect": "Cascades create multiple chances to unlock rows inside a single paid round; early unlocks feed back into later cascade EV."
+    },
+    {
+      "modules": ["xways_reel_expansion", "xnudge_wild_multiplier"],
+      "effect": "xWays increases ways that can intersect xNudge wild reels; xNudge then multiplies/adds to those wins."
+    },
+    {
+      "modules": ["eye_collector_multiplier", "cascade_win_resolution"],
+      "effect": "Collection is path-dependent; longer cascade/bonus sequences increase future multiplier state."
+    },
+    {
+      "modules": ["max_win_truncation_31248x", "xways_reel_expansion", "xnudge_wild_multiplier"],
+      "effect": "The most explosive state combinations are capped, so raw component EV must be truncated at round level."
+    }
+  ],
+  "simulation_notes": [
+    "Minimum simulator must support variable active rows, ways evaluation, cascades, xWays stacks, xNudge wild multipliers, locked-row unlock state, eye collection state, scatter bonus mode, bonus buy branches, and 31,248x cap.",
+    "Video can validate which features appeared and rough order of state transitions, but cannot estimate symbol weights or RTP.",
+    "Official page gives hit frequency, free spins frequency, max win probability and max win, which can be used as calibration targets for Monte Carlo validation."
+  ],
+  "source_links": [
+    "https://nolimitcity.com/games/the-crypt-2",
+    "https://clashofslots.com/slots/nolimit-city/the-crypt-2/",
+    "https://gamblerid.com/games/the-crypt-2",
+    "https://www.aboutslots.com/casino-slots/the-crypt-2"
+  ],
+  "uncertainties": [
+    "exact symbol weights",
+    "exact paytable",
+    "exact xWays and xNudge spawn rates",
+    "exact bonus buy price table and mode-specific RTP",
+    "Eye Collection mapping table requires official game help capture"
+  ]
+}

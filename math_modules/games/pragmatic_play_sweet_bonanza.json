@@ -1,0 +1,134 @@
+{
+  "game_id": "pragmatic_play_sweet_bonanza",
+  "name": "Sweet Bonanza",
+  "provider": "Pragmatic Play",
+  "release_date": {
+    "value": "2019-06",
+    "confidence": "industry_db",
+    "sources": [
+      "https://www.pragmaticplay.com/en/games/sweet-bonanza-slot/?cur=php&gamelang=en",
+      "https://cdn-sp.kertn.net/assets/cms/App_Data/FM/603/GameRules/Pragmatic/GamerulesEN/SweetBonanza.pdf"
+    ],
+    "notes": "官方页验证玩法机制；发布时间需以官方游戏内规则或可信行业库再确认到日。"
+  },
+  "rtp": {
+    "default": 96.6,
+    "unit": "percent",
+    "variants": [],
+    "confidence": "demo_rules",
+    "notes": "公开规则 PDF 标注 maximum RTP 96.6%。不同运营商可能配置低 RTP 版本，需在具体 demo/paytable 中读取。"
+  },
+  "volatility": {
+    "label": "medium",
+    "scale": "provider_label",
+    "confidence": "demo_rules",
+    "notes": "规则 PDF 对 medium volatility 的描述与本游戏规则页相连；第三方站常标 high/medium-high，需保留冲突。"
+  },
+  "max_win_x": {
+    "value": 21100,
+    "confidence": "industry_db",
+    "notes": "需从官方游戏内 help/paytable 二次确认；官方公开页未在摘要中列出 max win。"
+  },
+  "math_modules": [
+    {
+      "module_id": "six_by_five_scatter_pay_grid",
+      "module_type": "reel_topology",
+      "description": "6x5 固定盘面，非线性 paylines，而是任意位置支付。",
+      "math_relevance": "决定组合空间与符号计数分布，支付评价从线性连线转为同符号计数阈值。",
+      "state_variables": ["grid[6][5]", "symbol_counts"],
+      "parameters_to_estimate": ["symbol_weight_by_position", "scatter_weight_by_position"],
+      "known_values": {
+        "reels": 6,
+        "rows": 5,
+        "pay_threshold": "8 to 12+ matching symbols anywhere"
+      },
+      "unknown_values": ["exact_symbol_weights", "per_symbol_paytable"],
+      "source_confidence": "official",
+      "evidence": "Pragmatic Play official page: 8-12+ matching symbols anywhere on tumbling reels."
+    },
+    {
+      "module_id": "tumble_after_win",
+      "module_type": "cascade_engine",
+      "description": "中奖符号消除，新符号掉落，直到无新中奖。",
+      "math_relevance": "把单次 spin 变成随机长度序列；收益分布由初盘命中率和后续条件命中率共同决定。",
+      "state_variables": ["cascade_index", "current_grid", "accumulated_win"],
+      "parameters_to_estimate": ["cascade_length_distribution", "conditional_hit_probability"],
+      "known_values": {},
+      "unknown_values": ["drop_symbol_weights_after_cascade"],
+      "source_confidence": "official",
+      "evidence": "官方页描述 tumbling reels。"
+    },
+    {
+      "module_id": "free_spin_multiplier_bombs",
+      "module_type": "multiplier_engine",
+      "description": "免费旋转期间可落 2x-100x 倍数符号；一次 tumble 序列结束后倍数相加并作用于该序列赢分。",
+      "math_relevance": "形成高右尾。倍数出现概率、倍数值分布与同 tumble 的基础赢分相关性，是 RTP 与方差关键。",
+      "state_variables": ["bomb_values", "sequence_base_win", "sequence_multiplier_sum"],
+      "parameters_to_estimate": ["bomb_spawn_rate", "bomb_value_distribution", "correlation_bomb_with_symbol_hits"],
+      "known_values": {
+        "multiplier_min": 2,
+        "multiplier_max": 100,
+        "aggregation": "sum"
+      },
+      "unknown_values": ["bomb_weights", "bomb_count_distribution"],
+      "source_confidence": "official",
+      "evidence": "Pragmatic Play official page: multiplier symbols values between 2x-100x; values add together at end of tumbling sequence."
+    },
+    {
+      "module_id": "scatter_free_spin_trigger",
+      "module_type": "feature_trigger",
+      "description": "4-6 scatter 触发 10 次免费旋转，并给 scatter 支付。",
+      "math_relevance": "免费旋转频率决定 base RTP 与 feature RTP 分解；scatter 权重是触发频率核心。",
+      "state_variables": ["scatter_count", "free_spins_awarded"],
+      "parameters_to_estimate": ["scatter_count_distribution", "trigger_frequency"],
+      "known_values": {
+        "trigger_scatter_count": "4-6",
+        "free_spins": 10
+      },
+      "unknown_values": ["scatter_weights", "retrigger_rules"],
+      "source_confidence": "official",
+      "evidence": "Pragmatic Play official page: 4-6 scatters trigger bonus game with 10 free spins."
+    },
+    {
+      "module_id": "ante_bet_trigger_modifier",
+      "module_type": "risk_control",
+      "description": "Ante Bet 增加投注成本并改变免费旋转触发机会。",
+      "math_relevance": "改变单位 spin 成本与 feature 进入概率，需要单独计算 EV 与波动率。",
+      "state_variables": ["ante_enabled", "effective_bet", "trigger_modifier"],
+      "parameters_to_estimate": ["trigger_probability_without_ante", "trigger_probability_with_ante"],
+      "known_values": {},
+      "unknown_values": ["exact_cost_multiplier", "exact_trigger_multiplier"],
+      "source_confidence": "industry_db",
+      "evidence": "需从游戏内 help/paytable 读取精确数值。"
+    }
+  ],
+  "module_interactions": [
+    {
+      "modules": ["tumble_after_win", "free_spin_multiplier_bombs"],
+      "effect": "tumble 序列越长，越可能在有基础赢分的序列中叠加倍数；倍数求和机制放大右尾。"
+    },
+    {
+      "modules": ["scatter_free_spin_trigger", "free_spin_multiplier_bombs"],
+      "effect": "base game 负责进入 feature，feature 中 multiplier bombs 承担主要极端收益。"
+    },
+    {
+      "modules": ["cap_and_truncation", "free_spin_multiplier_bombs"],
+      "effect": "最大赢赏封顶会截断极端倍数组合的理论尾部。"
+    }
+  ],
+  "simulation_notes": [
+    "最小仿真需要 symbol weights、paytable、scatter weights、bomb spawn/value distribution。",
+    "视频只能观察 bonus buy 结果样本，不能估计 RTP。",
+    "不同 RTP 版本需作为 risk_control 参数，不要混用。"
+  ],
+  "source_links": [
+    "https://www.pragmaticplay.com/en/games/sweet-bonanza-slot/?cur=php&gamelang=en",
+    "https://cdn-sp.kertn.net/assets/cms/App_Data/FM/603/GameRules/Pragmatic/GamerulesEN/SweetBonanza.pdf"
+  ],
+  "uncertainties": [
+    "release_date exact day",
+    "operator-specific RTP variants",
+    "exact symbol weights and paytable",
+    "ante bet exact trigger modifier"
+  ]
+}

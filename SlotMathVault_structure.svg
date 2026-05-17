@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <style>
+      .bg { fill: #f7f9fb; }
+      .title { font: 700 38px Arial, "Microsoft YaHei", sans-serif; fill: #172033; }
+      .subtitle { font: 18px Arial, "Microsoft YaHei", sans-serif; fill: #536174; }
+      .folder-title { font: 700 22px Arial, "Microsoft YaHei", sans-serif; fill: #172033; }
+      .folder-sub { font: 14px Arial, "Microsoft YaHei", sans-serif; fill: #627082; }
+      .file { font: 16px Arial, "Microsoft YaHei", sans-serif; fill: #243044; }
+      .note { font: 14px Arial, "Microsoft YaHei", sans-serif; fill: #526173; }
+      .label { font: 700 14px Arial, "Microsoft YaHei", sans-serif; fill: #ffffff; }
+      .small { font: 13px Arial, "Microsoft YaHei", sans-serif; fill: #5b6878; }
+      .root { fill: #172033; }
+      .card { fill: #ffffff; stroke-width: 2; rx: 8; }
+      .index { stroke: #3b82f6; }
+      .games { stroke: #0f9f6e; }
+      .modules { stroke: #f59e0b; }
+      .providers { stroke: #7c3aed; }
+      .sources { stroke: #ef4444; }
+      .simulation { stroke: #0891b2; }
+      .reports { stroke: #64748b; }
+      .link { stroke: #9aa8b8; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .strong-link { stroke: #334155; stroke-width: 2.5; fill: none; marker-end: url(#arrow-dark); }
+      .dash { stroke-dasharray: 6 6; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#9aa8b8" />
+    </marker>
+    <marker id="arrow-dark" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#334155" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1600" height="1000"/>
+
+  <text class="title" x="70" y="70">SlotMathVault 知识库结构图</text>
+  <text class="subtitle" x="72" y="104">面向老虎机数学模块、游戏参数、来源证据与仿真建模的 Obsidian Vault 设计</text>
+
+  <rect class="root" x="70" y="145" width="1460" height="70" rx="8"/>
+  <text class="label" x="100" y="187">SlotMathVault /</text>
+  <text class="small" x="230" y="187" fill="#d7dee8">人读的知识网络 + 机器可用的结构化参数索引</text>
+
+  <!-- Cards row 1 -->
+  <g id="index">
+    <rect class="card index" x="70" y="260" width="330" height="180"/>
+    <rect x="70" y="260" width="330" height="42" fill="#3b82f6" rx="8"/>
+    <text class="label" x="92" y="287">00_Index</text>
+    <text class="folder-sub" x="92" y="330">导航与全局规范</text>
+    <text class="file" x="92" y="365">• Home.md</text>
+    <text class="file" x="92" y="396">• Source Confidence Rules.md</text>
+  </g>
+
+  <g id="games">
+    <rect class="card games" x="460" y="260" width="330" height="180"/>
+    <rect x="460" y="260" width="330" height="42" fill="#0f9f6e" rx="8"/>
+    <text class="label" x="482" y="287">01_Games</text>
+    <text class="folder-sub" x="482" y="330">每个游戏一页，链接模块与来源</text>
+    <text class="file" x="482" y="365">• Sweet Bonanza.md</text>
+    <text class="file" x="482" y="396">• The Crypt 2.md</text>
+  </g>
+
+  <g id="modules">
+    <rect class="card modules" x="850" y="260" width="330" height="220"/>
+    <rect x="850" y="260" width="330" height="42" fill="#f59e0b" rx="8"/>
+    <text class="label" x="872" y="287">02_Modules</text>
+    <text class="folder-sub" x="872" y="330">可复用数学组件</text>
+    <text class="file" x="872" y="365">• Cascade Engine.md</text>
+    <text class="file" x="872" y="396">• Multiplier Engine.md</text>
+    <text class="file" x="872" y="427">• Feature Trigger.md</text>
+    <text class="file" x="872" y="458">• Bonus Buy.md / Cap...</text>
+  </g>
+
+  <g id="providers">
+    <rect class="card providers" x="1240" y="260" width="290" height="180"/>
+    <rect x="1240" y="260" width="290" height="42" fill="#7c3aed" rx="8"/>
+    <text class="label" x="1262" y="287">03_Providers</text>
+    <text class="folder-sub" x="1262" y="330">厂商与数学风格画像</text>
+    <text class="file" x="1262" y="365">• Pragmatic Play.md</text>
+    <text class="file" x="1262" y="396">• Nolimit City.md</text>
+    <text class="file" x="1262" y="427">• Light &amp; Wonder.md</text>
+  </g>
+
+  <!-- Cards row 2 -->
+  <g id="sources">
+    <rect class="card sources" x="210" y="565" width="360" height="180"/>
+    <rect x="210" y="565" width="360" height="42" fill="#ef4444" rx="8"/>
+    <text class="label" x="232" y="592">04_Sources</text>
+    <text class="folder-sub" x="232" y="635">官方页、demo rules、paytable 证据</text>
+    <text class="file" x="232" y="670">• Pragmatic Sweet Bonanza Official.md</text>
+    <text class="file" x="232" y="701">• Nolimit The Crypt 2 Official.md</text>
+  </g>
+
+  <g id="simulation">
+    <rect class="card simulation" x="620" y="565" width="360" height="180"/>
+    <rect x="620" y="565" width="360" height="42" fill="#0891b2" rx="8"/>
+    <text class="label" x="642" y="592">05_Simulation</text>
+    <text class="folder-sub" x="642" y="635">仿真需求、参数缺口、校准指标</text>
+    <text class="file" x="642" y="670">• Simulator Requirements.md</text>
+    <text class="file" x="642" y="701">• Parameter Gaps.md</text>
+  </g>
+
+  <g id="reports">
+    <rect class="card reports" x="1030" y="565" width="360" height="180"/>
+    <rect x="1030" y="565" width="360" height="42" fill="#64748b" rx="8"/>
+    <text class="label" x="1052" y="592">06_Reports</text>
+    <text class="folder-sub" x="1052" y="635">阶段性研究输出</text>
+    <text class="file" x="1052" y="670">• Day 1 Analysis.md</text>
+    <text class="note" x="1052" y="704">可导出为 PDF / PPT / 图文报告</text>
+  </g>
+
+  <!-- Flow links -->
+  <path class="strong-link" d="M400 350 C430 350,430 350,460 350"/>
+  <path class="strong-link" d="M790 350 C820 350,820 350,850 350"/>
+  <path class="link" d="M1180 350 C1210 350,1210 350,1240 350"/>
+
+  <path class="strong-link" d="M625 440 C585 500,520 520,440 565"/>
+  <path class="strong-link" d="M1015 480 C970 530,900 545,820 565"/>
+  <path class="link" d="M390 745 C440 810,590 840,770 745"/>
+  <path class="link" d="M980 655 C1010 655,1010 655,1030 655"/>
+  <path class="link dash" d="M1390 440 C1450 520,1410 630,1390 655"/>
+
+  <!-- Legend -->
+  <rect x="70" y="835" width="1460" height="105" rx="8" fill="#ffffff" stroke="#d7dee8"/>
+  <text class="folder-title" x="100" y="872">关系说明</text>
+  <text class="note" x="100" y="905">01_Games 作为中心节点：每个游戏页链接到模块、厂商、来源和仿真缺口。</text>
+  <text class="note" x="600" y="905">02_Modules 是可复用数学组件：后续多个游戏会共享同一模块。</text>
+  <text class="note" x="1090" y="905">04_Sources 决定参数可信度，避免把视频或 Gemini 输出当作最终事实。</text>
+
+  <!-- Mini examples -->
+  <rect x="460" y="475" width="330" height="48" rx="8" fill="#ecfdf5" stroke="#0f9f6e"/>
+  <text class="small" x="482" y="505">[[Sweet Bonanza]] → [[Cascade Engine]] + [[Bonus Buy]]</text>
+
+  <rect x="850" y="505" width="330" height="48" rx="8" fill="#fffbeb" stroke="#f59e0b"/>
+  <text class="small" x="872" y="535">[[The Crypt 2]] → [[xWays]] + [[xNudge]] + [[Cap]]</text>
+</svg>
